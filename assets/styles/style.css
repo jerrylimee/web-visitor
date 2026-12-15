@@ -304,120 +304,65 @@
     border-radius: 14px;
 }
 
-#homepage-grid {
-    width: 500px;
-    height: 160px;
-    margin-left: calc(50% - 256px);
-    margin-top: calc(50vh - 86px);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3px;
-    border-radius: 16px;
-    padding: 6px;
-    background-image: linear-gradient(#ffffff00, #eee);
-    box-shadow: 0 1px 1px hsl(0deg 0% 0% / 0.075),
-        0 2px 2px hsl(0deg 0% 0% / 0.075),
-        0 4px 4px hsl(0deg 0% 0% / 0.075),
-        0 8px 8px hsl(0deg 0% 0% / 0.075),
-        0 16px 16px hsl(0deg 0% 0% / 0.075);
-    scale: 0.9;
+#intro {
+    height: calc(100vh - 46px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Inter', 'Source Han Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
-#homepage-grid img {
-    height: 1.5em;
+#intro>.homepage-grid {
+    width: 240px;
 }
 
-#homepage-grid a {
+.homepage-grid {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.homepage-grid a {
     text-decoration: none;
-    color: inherit;
+    color: unset;
 }
 
-#homepage-grid>a span,
-#homepage-grid>div span {
-    display: flex;
-    justify-content: start;
-    align-items: center;
-    gap: 10px;
-}
-
-#homepage-grid>a {
-    padding: 0 12px;
-    display: flex;
-    justify-content: start;
-    align-items: center;
-    border-radius: 10px;
-    background-color: #eee;
-}
-
-#homepage-grid #homepage-gallery {
-    border-bottom-right-radius: 6px;
-    border-bottom-left-radius: 6px;
-    border-top-right-radius: 6px;
-}
-
-#homepage-grid #homepage-resume {
-    border-top-right-radius: 6px;
-    border-top-left-radius: 6px;
-    border-bottom-right-radius: 6px;
-}
-
-#homepage-grid #homepage-resume-pdf {
-    border-top-right-radius: 6px;
-    border-top-left-radius: 6px;
-    border-bottom-left-radius: 6px;
-    border-bottom-right-radius: 12px;
-    background-color: transparent;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3px;
-    padding: 0;
+#index-menu .homepage-grid {
+    width: fit-content;
+    background-color: hsl(0, 0%, 95%);
+    border-radius: 14px;
     overflow: hidden;
 }
 
-#homepage-resume-pdf>a {
-    display: block;
-    padding: 0 12px;
-    height: 100%;
-    border-radius: 6px;
-    background-color: #eee;
-}
-
-#homepage-resume-pdf>a {
+#index-menu .homepage-grid>a span {
+    height: 40px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
+    gap: 20px;
+    padding: 2px 6px;
 }
 
-#homepage-grid #homepage-contacts {
-    border-bottom-right-radius: 6px;
-    border-bottom-left-radius: 6px;
-    border-top-left-radius: 6px;
+#index-menu .homepage-grid>a:not(:last-child) {
+    border-bottom: solid 1px rgba(128, 128, 128, 0.5);
 }
 
-#homepage-grid>a:hover,
-#homepage-resume-pdf>a:hover {
-    background-color: hsla(0, 0%, 50%, 0.5);
+#index-menu .homepage-grid>a {
+    transition: all 0.2s;
 }
 
-@media (prefers-color-scheme: dark) {
-    #homepage-grid {
-        background-image: linear-gradient(Canvas, #33333373);
-    }
+#index-menu .homepage-grid>a:hover {
+    background-color: hsl(0, 0%, 20%);
+}
 
-    #homepage-grid>a,
-    #homepage-resume-pdf>a {
-        background-color: #333;
-    }
-
-    #my-logo,
-    #my-sign {
-        filter: invert(1);
-    }
+.sky-card-title img {
+    height: 1.5em;
 }
 
 .sky-card-title {
     display: flex;
     gap: 10px;
-    padding: 0 12px;
     justify-content: start;
     align-items: center;
 }
@@ -428,55 +373,29 @@
     align-items: center;
 }
 
-.sky-email {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    padding: 0 12px;
-}
-
-@media (max-width: 768px) {
-    #homepage-grid {
-        width: 90%;
-        margin-left: 5%;
-        margin-top: calc(50vh - 86px);
-    }
-}
-
 @media (max-width: 430px) {
     .content-unit {
         width: 100%;
         margin-left: 0;
     }
 
-    #homepage-grid {
-        width: calc(100% - 12px);
-        height: 280px;
-        scale: unset;
-        margin-left: 0;
-        grid-template-columns: 1fr;
-        margin-top: calc(50vh - 140px);
+    #intro {
+        flex-direction: column;
+        justify-content: center;
     }
 
-    #homepage-grid #homepage-gallery {
-        border-bottom-right-radius: 6px;
-        border-bottom-left-radius: 6px;
-        border-top-right-radius: 10px;
+    .homepage-grid {
+        width: 300px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .sky-card-title img {
+        filter: invert(1);
     }
 
-    #homepage-grid #homepage-resume {
-        border-radius: 6px;
-    }
-
-    #homepage-grid #homepage-resume-pdf {
-        border-top-right-radius: 6px;
-        border-top-left-radius: 6px;
-        border-bottom-left-radius: 12px;
-        border-bottom-right-radius: 12px;
-    }
-
-    #homepage-grid #homepage-contacts {
-        border-radius: 6px;
+    #index-menu .homepage-grid {
+        background-color: hsl(0, 0%, 15%);
     }
 }
 
