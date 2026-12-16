@@ -69,9 +69,36 @@
                 </a>
             </div>
         </div>
+        <div id="index-countdown-panel">
+        </div>
     </div>
 </div>
 
 <div class="empty-box"></div>
+
+<script>
+    const target = new Date("2027-01-01T00:00:00Z").getTime();
+    const countdownPanel = document.getElementById("index-countdown-panel");
+    const updateCountdown = () => {
+        const now = new Date().getTime();
+        const distance = target - now;
+
+        if (distance < 0) {
+            countdownPanel.innerHTML = "<span>Happy New Year!</span>";
+        } else {
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor(
+                (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+            );
+            const minutes = Math.floor(
+                (distance % (1000 * 60 * 60)) / (1000 * 60)
+            );
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            countdownPanel.innerHTML = `<span id="index-countdown">${String(days).padStart(2, "0")}:${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}</span><span>till 2027</span>`;
+        }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+</script>
 
 {% endblock %}
